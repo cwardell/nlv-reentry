@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navigator and Payor Landscape: Pre-Release to Employment — NextLadder Ventures</title>
+<style>
+:root{
+--nlv-white:#FFF8EF;--nlv-black:#190501;--nlv-grey:#D4C8BF;--nlv-brown:#6E2B21;
+--nlv-violet:#C2A0F1;--nlv-blue:#85DEFF;--nlv-green:#BDE998;--nlv-orange:#FFA560;--nlv-yellow:#FFE284;
+--nlv-font-body:"Inter","Helvetica Neue",Arial,sans-serif;
+--nlv-font-display:"Courier New","Courier",monospace;
+--nlv-font-mono:"JetBrains Mono","Fira Code","Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--nlv-font-body);background:var(--nlv-white);color:var(--nlv-black);padding:2rem;max-width:900px;margin:0 auto}
+h1{font-family:var(--nlv-font-display);font-size:28px;font-weight:400;color:var(--nlv-brown);margin-bottom:4px}
+.subtitle{font-size:14px;color:#888;margin-bottom:8px}
+.branding{font-family:var(--nlv-font-mono);font-size:11px;color:var(--nlv-brown);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;padding-bottom:12px;border-bottom:2px solid var(--nlv-brown)}
+.desc{font-size:14px;color:#666;line-height:1.6;margin-bottom:24px}
+.stages-nav{display:flex;gap:2px;margin-bottom:24px;overflow-x:auto}
+.sn-btn{flex:1;min-width:0;padding:10px 6px;text-align:center;border-radius:6px;cursor:pointer;border:1px solid var(--nlv-grey);transition:all .2s;background:#fff}
+.sn-btn:hover{background:#faf6ef}
+.sn-btn.active{border-color:#534AB7;background:#EEEDFE}
+.sn-btn .sn-num{font-family:var(--nlv-font-mono);font-size:11px;font-weight:500;color:#999}
+.sn-btn .sn-name{font-size:11px;color:#888;margin-top:2px}
+.sn-btn.active .sn-num{color:#3C3489}
+.sn-btn.active .sn-name{color:#534AB7}
+.sn-btn.gate{border-style:dashed;border-color:#BA7517}
+.sn-btn.gate.active{background:#FAEEDA;border-color:#854F0B}
+.sn-btn.gate.active .sn-num,.sn-btn.gate.active .sn-name{color:#854F0B}
+.detail{display:none}
+.detail.vis{display:block}
+.stage-header{margin-bottom:12px}
+.stage-header .sh-title{font-size:16px;font-weight:600;color:var(--nlv-black)}
+.stage-header .sh-desc{font-size:13px;color:#888;margin-top:4px;line-height:1.6}
+.nav-cards{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.nc{border:1px solid var(--nlv-grey);border-radius:10px;padding:14px 16px;transition:background .2s}
+.nc:hover{background:#faf6ef}
+.nc-top{display:flex;align-items:flex-start;gap:10px}
+.nc-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}
+.nc-info{flex:1;min-width:0}
+.nc-name{font-size:14px;font-weight:600;color:var(--nlv-black)}
+.nc-inst{font-size:12px;color:#888;margin-top:2px}
+.nc-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #ece7df}
+.nc-m{flex:1}
+.nc-m-label{font-family:var(--nlv-font-mono);font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.3px}
+.nc-m-val{font-size:12px;color:var(--nlv-black);margin-top:3px;line-height:1.5}
+.inc-bar{height:6px;border-radius:3px;background:#f0ebe4;margin-top:5px;overflow:hidden}
+.inc-fill{height:100%;border-radius:3px}
+.opp-section{margin-top:18px;padding:16px;border-radius:10px;background:#faf6ef}
+.opp-title{font-family:var(--nlv-font-mono);font-size:11px;color:var(--nlv-brown);letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
+.opp-card{padding:12px 14px;border-radius:8px;background:#fff;border:1px solid var(--nlv-grey);margin-bottom:8px}
+.opp-card:last-child{margin-bottom:0}
+.opp-name{font-size:14px;font-weight:600;color:var(--nlv-brown)}
+.opp-desc{font-size:12px;color:#666;margin-top:4px;line-height:1.6}
+.opp-payor{font-size:11px;color:#0F6E56;margin-top:5px;font-weight:600}
+.opp-roi{font-size:11px;color:#854F0B;margin-top:2px}
+.insight{margin-top:16px;padding:14px 16px;border-radius:8px;border-left:3px solid #BA7517;background:rgba(186,117,23,0.04);font-size:13px;color:#666;line-height:1.6}
+.insight strong{color:var(--nlv-black);font-weight:600}
+.note{font-size:12px;color:#aaa;margin-top:20px;line-height:1.5;font-style:italic;border-top:1px solid var(--nlv-grey);padding-top:16px}
+.footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--nlv-grey);font-family:var(--nlv-font-mono);font-size:10px;color:#bbb;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="branding">NextLadder Ventures — Justice & Re-Entry Market Exploration</div>
+<h1>Navigator and payor landscape: pre-release to employment</h1>
+<p class="subtitle">Who is positioned to support the individual, who has the incentive to adopt tech, and where the NavTech opportunities are</p>
+<p class="desc">Click a journey stage to see who's present, their institutional home, their incentive to adopt technology, and the NavTech opportunities at that seam. The highest-leverage interventions sit between actors — bridging the corrections-to-community gap, the supervision-to-employment tension, and the individual-to-employer matching problem.</p>
+
+<div class="stages-nav" id="snav"></div>
+<div class="detail" id="detail"></div>
+
+<p class="note">This analysis synthesizes findings from NLV's Justice & Re-Entry Thesis, the Mobility Journey Navigator Types framework, the Customer Approach Working Document, the Camber Collective Mobility Experiences research (2024), and current evidence from Brookings, RAND, the Center for American Progress, Bureau of Justice Statistics, Prison Policy Initiative, Vera Institute, and the National Institute of Justice. Incentive ratings are directional assessments based on institutional mandates, budget authority, and documented adoption patterns — not precise quantifications. The common thread across all opportunities: they operate at seams between actors, bridging disconnected systems rather than optimizing within a single domain.</p>
+
+<div class="footer">
+<span>Source: NLV Justice & Re-Entry Thesis (2026) | Mobility Experiences Research (Camber Collective, 2024)</span>
+<span>Draft — March 2026</span>
+</div>
+
+<script>
+const stages=[
+{num:"1",name:"Assessment",gate:false,title:"Assessment and intake",desc:"Mapping skills, needs, and post-release options. The foundation for everything that follows — or doesn't.",
+navs:[
+{name:"Corrections counselor",icon:"CC",color:"#534AB7",inst:"State/federal DOC, private prison operators",
+incentive:60,incLabel:"Moderate",incWhy:"Mandated to assess; tech saves time but procurement is slow",
+gap:"Assessment rarely considers post-release licensing barriers for specific conviction types",
+adopt:"Would adopt if it integrates with existing DOC case management systems (e.g., OMNI, CORIS)"},
+{name:"Classification officer",icon:"CO",color:"#534AB7",inst:"State DOC classification units",
+incentive:40,incLabel:"Low-moderate",incWhy:"Focused on security classification; employment outcomes are secondary mandate",
+gap:"Classification drives housing placement, not program placement — skills matching is an afterthought",
+adopt:"Low — security concerns dominate; would need DOC leadership mandate"},
+{name:"Education coordinator",icon:"EC",color:"#0F6E56",inst:"DOC education departments, contracted education providers (e.g., Ashland University)",
+incentive:75,incLabel:"High",incWhy:"Directly accountable for program enrollment and completion metrics; needs to show outcomes",
+gap:"No systematic tool mapping available programs to post-release labor market demand and licensing accessibility",
+adopt:"High — this is the actor most hungry for a credential-to-career mapper"},
+],
+opps:[{name:"Credential-to-career pathway mapper",desc:"Maps available in-facility programs to post-release career accessibility given conviction type, geography, and licensing landscape. Prevents training for inaccessible careers.",payor:"Corrections departments (DOC education budgets), DOL reentry grants",roi:"Directly addresses the McNeeley finding: programs alone don't work if they're not aligned to accessible careers"}]
+},
+{num:"2",name:"Skills building",gate:false,title:"Education and skills building",desc:"GED, vocational training, cognitive behavioral programs, substance abuse treatment. Three-quarters of prisons offer vocational training — but quality, capacity, and labor market alignment vary enormously.",
+navs:[
+{name:"Vocational instructor",icon:"VI",color:"#534AB7",inst:"DOC education departments, community college partnerships (Pell Grant restoration), private contractors",
+incentive:65,incLabel:"Moderate-high",incWhy:"Personally invested in student success; limited by facility constraints and outdated curricula",
+gap:"Training often disconnected from current labor market demand; equipment and tools may be outdated",
+adopt:"Would adopt tools that bring real employer requirements and job postings into curriculum planning"},
+{name:"GED / ABE teacher",icon:"GT",color:"#534AB7",inst:"DOC education departments, contracted adult education providers",
+incentive:55,incLabel:"Moderate",incWhy:"Focused on academic completion; post-release employment outcomes are distant from daily work",
+gap:"GED completion is necessary but not sufficient; the gap is connecting academic achievement to career paths",
+adopt:"Moderate — would use tools that help students see how GED connects to next steps"},
+{name:"Substance abuse counselor",icon:"SA",color:"#D4537E",inst:"DOC behavioral health units, contracted treatment providers",
+incentive:50,incLabel:"Moderate",incWhy:"Focused on treatment outcomes; employment is a protective factor but not primary mandate",
+gap:"Treatment and employment planning happen in silos — someone can complete treatment with no employment plan",
+adopt:"Would adopt integrated tools if they don't add administrative burden"},
+],
+opps:[{name:"Labor-market-aligned curriculum tools",desc:"Feed real-time job posting data, wage information, and employer requirements into facility education programs so training reflects actual demand in the geographies where people will be released.",payor:"DOC education budgets, DOL workforce development grants, Pell Grant administration (post-2023 restoration)",roi:"RAND estimates $13-20 ROI per dollar on prison education; improving alignment could increase the employment conversion rate"}]
+},
+{num:"3",name:"Transition planning",gate:false,title:"Transition planning",desc:"The bridge-building phase: resume, employer contacts, ID, housing, benefits, parole coordination. This is where the handoff should be constructed — and where it most often isn't.",
+navs:[
+{name:"Reentry coordinator",icon:"RC",color:"#0F6E56",inst:"DOC reentry divisions, nonprofit reentry orgs with in-facility access (CEO, Safer Foundation)",
+incentive:85,incLabel:"Very high",incWhy:"This IS their job — connecting inside to outside. They're the most motivated actor and the most under-resourced",
+gap:"No systematic tools for building transition plans that carry through the gate; most plans are paper documents that don't transfer",
+adopt:"Extremely high — would adopt anything that helps build persistent, shareable transition plans"},
+{name:"Parole board liaison",icon:"PB",color:"#888780",inst:"State parole boards, DOC parole divisions",
+incentive:45,incLabel:"Moderate",incWhy:"Focused on risk assessment for release decisions; employment readiness is a positive factor but not their primary concern",
+gap:"Parole plans are compliance documents, not navigation tools; they specify conditions, not resources",
+adopt:"Low for individual tools; moderate for data that improves their risk assessment accuracy"},
+{name:"Community-based org (pre-release access)",icon:"CB",color:"#0F6E56",inst:"Reentry nonprofits with facility contracts (CEO, Safer, Goodwill, faith-based orgs)",
+incentive:90,incLabel:"Very high",incWhy:"Their entire model depends on making this handoff work; they need to connect clients before release to services after",
+gap:"Limited technology to manage pre-release caseloads, track credential completion, and coordinate post-release resources across organizations",
+adopt:"Very high willingness, very low ability to pay — need subsidized or grant-funded tools"},
+],
+opps:[
+{name:"Transition plan builder with persistent digital handoff",desc:"A tool that constructs a comprehensive transition plan during incarceration — credentials, employer connections, housing, benefits eligibility, PO contact — and makes it digitally persistent so it survives the gate. The individual, their reentry case manager, and their PO can all access it.",payor:"DOC reentry budgets, Second Chance Act grants, philanthropic funders (NLV, Arnold Ventures, Gates)",roi:"Directly addresses the #1 structural failure: half of states have no agency responsible for ensuring transition. The tool IS the handoff."},
+{name:"Pre-release employer matching",desc:"Connect individuals to fair-chance employers before release, based on their credentials, conviction type, and release geography. Initiate interviews and placement while still inside.",payor:"Employers (as hiring pipeline), workforce development boards (WIOA), staffing intermediaries",roi:"Work-release programs — which connect individuals to employers before full release — showed the strongest employment gains of any prison-based intervention in the literature"}
+]
+},
+{num:"G",name:"The gate",gate:true,title:"The gate: the handoff gap",desc:"Day of release. Everything built inside must survive this transition. In most cases, there is no warm handoff. The individual walks out and the institutional support evaporates.",
+navs:[
+{name:"No one (most common)",icon:"--",color:"#A32D2D",inst:"N/A — this is the gap",
+incentive:0,incLabel:"N/A",incWhy:"There is no navigator present at the gate for the majority of releases. This is the problem.",
+gap:"The single biggest gap in the entire journey. No actor is systematically responsible for ensuring the transition happens.",
+adopt:"N/A — the opportunity is creating this role, not equipping an existing one"},
+{name:"Reentry case manager (if connected)",icon:"CM",color:"#0F6E56",inst:"Reentry nonprofits, some DOC-contracted providers",
+incentive:90,incLabel:"Very high",incWhy:"When they exist, they're highly motivated — but they serve a small fraction of releases",
+gap:"Most people are released without any community-side connection established. Where case managers exist, they often don't get referrals until after release.",
+adopt:"Very high — this is who the persistent transition plan is for"},
+{name:"Family member (if available)",icon:"FM",color:"#888780",inst:"Informal — the individual's personal network",
+incentive:95,incLabel:"Highest",incWhy:"Most personally invested, but often lacks knowledge, resources, and system literacy",
+gap:"Family members want to help but don't know how to navigate parole conditions, benefits eligibility, employer requirements, or licensing restrictions",
+adopt:"High for simple, mobile-friendly tools that give practical guidance — the 'what do I need to know' tool for families"},
+],
+opps:[{name:"Gate-day digital packet and warm handoff",desc:"When the individual walks out, they have a phone (ideally provided), loaded with: their transition plan, first-week appointments, PO contact and reporting schedule, benefits they've been pre-screened for, employer contacts, and a direct line to their reentry case manager. The case manager received the referral days before release.",payor:"DOC (as part of release processing), reentry grant funding, phone/device donation programs (already exist through orgs like PCs for People)",roi:"The cost of a phone + digital onboarding is trivial compared to $35K/year cost of reincarceration. Even a 1% improvement in reentry outcomes from better gate handoffs generates massive system savings."}]
+},
+{num:"4",name:"Stabilization",gate:false,title:"First 72 hours: stabilization",desc:"The acute crisis window. Without housing, phone, ID, and food, nothing else can begin.",
+navs:[
+{name:"Reentry case manager",icon:"CM",color:"#0F6E56",inst:"Reentry nonprofits (CEO, Safer, Goodwill reentry programs, local CBOs)",
+incentive:90,incLabel:"Very high",incWhy:"This is their critical window — if they lose contact in the first 72 hours, they may never reconnect",
+gap:"Caseloads are too high (often 40-60 clients per manager); first-week intensity is unsustainable at scale without technology",
+adopt:"Very high — any tool that extends their reach in the first week is immediately valuable"},
+{name:"Peer mentor / lived-experience coach",icon:"PM",color:"#1D9E75",inst:"Reentry nonprofits, recovery community organizations, faith-based orgs",
+incentive:85,incLabel:"Very high",incWhy:"Personal connection and credibility; they've been through it and are motivated to help others avoid their mistakes",
+gap:"Unstructured role — no standardized tools, no systematic way to connect them to individuals pre-release",
+adopt:"High for simple communication tools; lower for complex platforms"},
+],
+opps:[{name:"First-week navigation app (individual-facing)",desc:"A simple, mobile-first tool for the individual: where is my first PO appointment, what benefits can I apply for today, where is the nearest shelter/food/ID office, who is my case manager and how do I reach them. Not a comprehensive platform — a survival guide for week one.",payor:"Reentry organizations (grant-funded), corrections departments (release processing), philanthropic",roi:"Week one is when 18-22% of formerly incarcerated people begin the slide to homelessness. A tool that prevents even a fraction of that has outsized downstream impact on employment, recidivism, and system costs."}]
+},
+{num:"5",name:"Job search",gate:false,title:"Supervision setup and job search",desc:"The defining tension: establishing the PO relationship while starting the job search, within the structural constraints supervision imposes.",
+navs:[
+{name:"Parole / probation officer",icon:"PO",color:"#BA7517",inst:"State/county departments of corrections, community supervision agencies",
+incentive:55,incLabel:"Mixed",incWhy:"Coaching-oriented POs: high incentive. Surveillance-oriented POs: incentive is compliance tools, not employment tools. Jurisdiction and individual variation is enormous.",
+gap:"No good tools to coordinate supervision schedules with work requirements; conflicts become violations instead of adjustments",
+adopt:"Moderate — would adopt scheduling/coordination tools that reduce their own paperwork and violation processing"},
+{name:"Career coach / workforce specialist",icon:"WS",color:"#0F6E56",inst:"American Job Centers (WIOA), community colleges, reentry nonprofits, staffing agencies",
+incentive:80,incLabel:"High",incWhy:"Directly accountable for placement rates; serving reentry population expands their reach",
+gap:"Most workforce tools don't account for conviction-specific barriers; a generic job board doesn't help if 70% of listings will auto-reject based on background check",
+adopt:"High — would adopt record-aware job matching tools that filter for actually accessible opportunities"},
+{name:"Legal aid attorney",icon:"LA",color:"#378ADD",inst:"Legal aid societies, law school clinics, nonprofit legal orgs",
+incentive:70,incLabel:"High",incWhy:"Understaffed and overwhelmed; tech that extends their capacity directly serves their mission",
+gap:"Individuals don't know their rights under ban-the-box and fair chance hiring laws; legal aid can't reach everyone who needs guidance",
+adopt:"High for tools that automate rights guidance; lower for tools that require them to learn new platforms"},
+],
+opps:[
+{name:"Supervision-employment scheduling coordinator",desc:"A tool that sits between the PO and the individual (and optionally the employer) to identify scheduling conflicts before they become violations, propose alternatives, and document accommodations.",payor:"Community supervision agencies (DOC), with the $3B+ annual cost of technical-violation reincarceration as the ROI argument",roi:"23% of prison admissions are for technical violations. Even reducing that by 5% saves hundreds of millions annually."},
+{name:"Record-aware job matching platform",desc:"Matches individuals to employers based on conviction type, credentials, jurisdiction-specific protections, and geography — showing only positions where their record doesn't create an automatic rejection.",payor:"Employers (as talent pipeline), staffing agencies, workforce development boards (WIOA reentry grants)",roi:"Callback rates drop 5.1% with a felony conviction. A matching tool that routes around automatic rejections and targets fair-chance employers converts more searches into placements."}
+]
+},
+{num:"6",name:"Retention",gate:false,title:"Employment, retention, and advancement",desc:"Keeping the job, navigating licensing, managing the financial juggle of fees and fines, and building toward stability.",
+navs:[
+{name:"Employer / HR department",icon:"ER",color:"#BA7517",inst:"Fair-chance employers, staffing agencies, HR departments of large employers with second-chance programs",
+incentive:65,incLabel:"Moderate-high",incWhy:"In tight labor markets, retaining reentry employees saves recruitment costs. But HR needs compliance tools and coordination support.",
+gap:"Employers want to retain these workers but don't have tools to coordinate with supervision systems or understand how to support accommodation requests",
+adopt:"High for tools that reduce their legal risk and improve retention; moderate for tools that add administrative burden"},
+{name:"Financial coach",icon:"FC",color:"#1D9E75",inst:"Nonprofit credit counseling agencies (NFCC), CDFIs, reentry organizations",
+incentive:75,incLabel:"High",incWhy:"The financial juggle — fees, fines, restitution vs. rent and food — is a direct driver of violation risk and recidivism",
+gap:"No single tool tracks all financial obligations (supervision fees, restitution, court costs) alongside income and alerts to payment deadlines that could trigger violations",
+adopt:"High — the financial obligation tracker would be immediately useful"},
+{name:"Licensing board / regulatory body",icon:"LB",color:"#888780",inst:"State licensing boards across professions",
+incentive:20,incLabel:"Low",incWhy:"Licensing boards are gatekeepers, not navigators. Their incentive is to protect the profession, not expand access.",
+gap:"27K+ restrictions exist but there's no centralized tool for determining which licenses are accessible given a specific record",
+adopt:"Very low for adoption by boards themselves. The opportunity is building a navigator tool that maps their rules, not changing their behavior."},
+],
+opps:[
+{name:"Financial obligation tracker and alert system",desc:"A single dashboard tracking supervision fees, restitution, fines, and court costs alongside income and essential expenses. Alerts when a payment deadline could trigger a violation. Identifies fee waiver eligibility.",payor:"Reentry organizations (grant-funded), corrections agencies (violation prevention), fintech partnerships",roi:"Unpaid fees are a primary driver of violations. A tool that prevents even one reincarceration per 100 users pays for itself many times over at $35K/year per incarcerated person."},
+{name:"Occupational licensing navigator",desc:"Automated eligibility screening across all 50 states' licensing requirements for a given profession, given a specific conviction. Identifies accessible licenses, reformed states, and waiver processes.",payor:"Workforce development boards (WIOA), reentry organizations, potentially licensing boards themselves (as compliance tool)",roi:"1 in 5 US jobs requires a license. 27K+ restrictions exist. 40 states have reformed some barriers since 2015 but no tool aggregates these reforms into an actionable navigator."}
+]
+}
+];
+
+const snav=document.getElementById('snav');
+const det=document.getElementById('detail');
+let cur=-1;
+
+stages.forEach((s,i)=>{
+const b=document.createElement('div');
+b.className='sn-btn'+(s.gate?' gate':'');
+b.innerHTML='<div class="sn-num">'+(s.gate?'Gate':s.num)+'</div><div class="sn-name">'+s.name+'</div>';
+b.onclick=function(){pick(i)};
+snav.appendChild(b);
+});
+
+function pick(i){
+cur=cur===i?-1:i;
+var btns=document.querySelectorAll('.sn-btn');
+for(var j=0;j<btns.length;j++) btns[j].classList.toggle('active',j===cur);
+if(cur<0){det.classList.remove('vis');return;}
+det.classList.add('vis');
+var s=stages[cur];
+var h='<div class="stage-header"><div class="sh-title">'+s.title+'</div><div class="sh-desc">'+s.desc+'</div></div>';
+h+='<div class="nav-cards">';
+for(var n=0;n<s.navs.length;n++){
+var nav=s.navs[n];
+var incColor=nav.incentive>=75?'#0F6E56':nav.incentive>=50?'#BA7517':'#A32D2D';
+h+='<div class="nc"><div class="nc-top"><div class="nc-icon" style="background:'+nav.color+'">'+nav.icon+'</div><div class="nc-info"><div class="nc-name">'+nav.name+'</div><div class="nc-inst">'+nav.inst+'</div></div></div><div class="nc-meta"><div class="nc-m"><div class="nc-m-label">Incentive to adopt</div><div class="nc-m-val">'+nav.incLabel+'</div><div class="inc-bar"><div class="inc-fill" style="width:'+nav.incentive+'%;background:'+incColor+'"></div></div><div class="nc-m-val" style="font-size:11px;color:#aaa;margin-top:4px">'+nav.incWhy+'</div></div><div class="nc-m"><div class="nc-m-label">Key gap</div><div class="nc-m-val">'+nav.gap+'</div></div></div><div class="nc-meta"><div class="nc-m" style="grid-column:1/-1"><div class="nc-m-label">Adoption likelihood</div><div class="nc-m-val">'+nav.adopt+'</div></div></div></div>';
+}
+h+='</div>';
+h+='<div class="opp-section"><div class="opp-title">NavTech opportunities at this stage</div>';
+for(var o=0;o<s.opps.length;o++){
+var opp=s.opps[o];
+h+='<div class="opp-card"><div class="opp-name">'+opp.name+'</div><div class="opp-desc">'+opp.desc+'</div><div class="opp-payor">Payor: '+opp.payor+'</div><div class="opp-roi">ROI case: '+opp.roi+'</div></div>';
+}
+h+='</div>';
+var insightText=s.gate
+?'The gate is where institutional investment either converts to community outcomes or evaporates. The absence of a navigator at this point is not a gap to be filled by making existing actors work harder — it\'s a structural absence that technology can address by making the transition plan persistent, digital, and portable.'
+:'The highest-leverage NavTech plays operate at the seams between actors — between corrections and community, between supervision and employment, between the individual and the employer. Tools that bridge these seams serve multiple stakeholders simultaneously and are more likely to find a payor.';
+h+='<div class="insight"><strong>Key insight for this stage:</strong> '+insightText+'</div>';
+det.innerHTML=h;
+}
+</script>
+</body>
+</html>

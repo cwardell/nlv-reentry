@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Close the Reentry Employment Gap — NextLadder Ventures Opportunity Brief</title>
+<style>
+:root{
+--nlv-white:#FFF8EF;--nlv-black:#190501;--nlv-grey:#D4C8BF;--nlv-brown:#6E2B21;
+--nlv-violet:#C2A0F1;--nlv-blue:#85DEFF;--nlv-green:#BDE998;--nlv-orange:#FFA560;--nlv-yellow:#FFE284;
+--nlv-font-body:"Inter","Helvetica Neue",Arial,sans-serif;
+--nlv-font-display:"Courier New","Courier",monospace;
+--nlv-font-mono:"JetBrains Mono","Fira Code","Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--nlv-font-body);background:var(--nlv-white);color:var(--nlv-black)}
+.top-bar{background:var(--nlv-brown);padding:14px 2rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.top-bar .brand{font-family:var(--nlv-font-mono);font-size:11px;color:var(--nlv-white);letter-spacing:2px;text-transform:uppercase;opacity:.8}
+.top-bar .doc-type{font-family:var(--nlv-font-mono);font-size:10px;color:var(--nlv-yellow);letter-spacing:1px;text-transform:uppercase}
+.page{max-width:800px;margin:0 auto;padding:3rem 2rem}
+h1{font-family:var(--nlv-font-display);font-size:36px;font-weight:400;color:var(--nlv-brown);line-height:1.15;margin-bottom:8px}
+h2{font-family:var(--nlv-font-display);font-size:22px;font-weight:400;color:var(--nlv-brown);margin-top:48px;margin-bottom:16px;padding-top:32px;border-top:2px solid var(--nlv-brown)}
+h3{font-family:var(--nlv-font-mono);font-size:12px;color:var(--nlv-brown);letter-spacing:1px;text-transform:uppercase;margin-top:28px;margin-bottom:10px}
+p{font-size:15px;line-height:1.8;color:var(--nlv-black);margin-bottom:18px}
+p strong{color:var(--nlv-brown)}
+.byline{font-family:var(--nlv-font-mono);font-size:12px;color:#999;margin-bottom:36px}
+.lead{font-size:17px;line-height:1.8;margin-bottom:24px}
+.sec-num{font-family:var(--nlv-font-display);font-size:14px;color:#bbb;display:block;margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:28px 0;padding:20px;background:#fff;border-radius:10px;border:1px solid var(--nlv-grey)}
+.stat{text-align:center}
+.stat .sv{font-family:var(--nlv-font-display);font-size:26px;color:var(--nlv-brown)}
+.stat .sl{font-size:11px;color:#999;margin-top:2px;line-height:1.3}
+.callout{background:var(--nlv-brown);color:var(--nlv-white);border-radius:10px;padding:24px 28px;margin:28px 0;font-size:15px;line-height:1.75}
+.callout strong{color:var(--nlv-yellow)}
+.insight-box{background:rgba(186,117,23,0.06);border-left:3px solid #BA7517;border-radius:0;padding:16px 20px;margin:24px 0;font-size:14px;line-height:1.7;color:#555}
+.insight-box strong{color:var(--nlv-brown)}
+.viz-panel{background:#fff;border:1px solid var(--nlv-grey);border-radius:12px;margin:28px 0;overflow:hidden}
+.viz-header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--nlv-grey);background:#faf6ef;flex-wrap:wrap;gap:8px}
+.viz-title{font-family:var(--nlv-font-mono);font-size:11px;color:var(--nlv-brown);letter-spacing:.5px;text-transform:uppercase}
+.viz-link{font-family:var(--nlv-font-mono);font-size:11px;color:var(--nlv-brown);text-decoration:none;padding:6px 14px;border:1px solid var(--nlv-brown);border-radius:6px;transition:all .2s;white-space:nowrap}
+.viz-link:hover{background:var(--nlv-brown);color:var(--nlv-white)}
+.viz-body{padding:20px}
+.viz-caption{font-size:12px;color:#999;margin-top:12px;line-height:1.5;font-style:italic}
+.arc-stages{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}
+.arc-s{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:6px;font-size:13px}
+.arc-s .as-num{font-family:var(--nlv-font-display);font-size:18px;font-weight:400;width:24px;text-align:center}
+.arc-s .as-meta{flex:1}
+.arc-s .as-title{font-weight:600;color:var(--nlv-black);font-size:13px}
+.arc-s .as-detail{font-size:11px;color:#888;margin-top:1px}
+.arc-s .as-right{font-family:var(--nlv-font-mono);font-size:11px;color:#999;white-space:nowrap}
+.inside{background:#EEEDFE}.inside .as-num{color:#3C3489}
+.gate{background:#FAEEDA;border:1.5px dashed #BA7517}.gate .as-num{color:#854F0B}
+.outside{background:#E1F5EE}.outside .as-num{color:#085041}
+.cj-rows{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.cj-r{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;background:#faf6ef}
+.cj-r .cj-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cj-r .cj-name{font-size:12px;font-weight:600;color:var(--nlv-black);flex:1}
+.cj-r .cj-trigger{font-size:11px;color:#999;text-align:right}
+.cj-r.highlight{background:#fdf2f0;border:1.5px solid #993C1D}
+.nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:8px;overflow:hidden;margin:20px 0}
+.nq{padding:14px;font-size:12px;line-height:1.5}
+.nq-label{font-family:var(--nlv-font-mono);font-size:9px;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.nq-names{font-weight:600;color:var(--nlv-black)}
+.nq-tl{background:#e8f5e2}.nq-tr{background:#f0ebe4}.nq-bl{background:#f4f0fa}.nq-br{background:#fef6f4}
+.opp-grid{display:flex;flex-direction:column;gap:12px;margin:20px 0}
+.opp-card{background:#fff;border:1px solid var(--nlv-grey);border-radius:10px;padding:20px;position:relative}
+.opp-card .opp-rank{position:absolute;top:12px;right:14px;font-family:var(--nlv-font-display);font-size:28px;color:#eee}
+.opp-card .opp-name{font-size:16px;font-weight:600;color:var(--nlv-brown);margin-bottom:6px;padding-right:40px}
+.opp-card .opp-desc{font-size:14px;color:#555;line-height:1.7;margin-bottom:10px}
+.opp-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opp-m{background:#faf6ef;border-radius:6px;padding:10px 12px}
+.opp-m .om-label{font-family:var(--nlv-font-mono);font-size:9px;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.opp-m .om-val{font-size:12px;color:var(--nlv-black);line-height:1.5}
+.tier-strip{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.ts{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:6px;font-size:13px}
+.ts-num{font-family:var(--nlv-font-display);font-size:22px;font-weight:400;width:28px;text-align:center}
+.ts-meta{flex:1}
+.ts-title{font-weight:600;color:var(--nlv-black);font-size:13px}
+.ts-detail{font-size:11px;color:#888;margin-top:1px}
+.ts-right{font-family:var(--nlv-font-mono);font-size:11px;color:#999;white-space:nowrap}
+.ts-1{background:#e8f5e2}.ts-1 .ts-num{color:#2a5a1a}
+.ts-2{background:#e8f0fa}.ts-2 .ts-num{color:#185FA5}
+.ts-3{background:#f4f0fa}.ts-3 .ts-num{color:#534AB7}
+.ts-4{background:#fce8e2}.ts-4 .ts-num{color:#993C1D}
+.pop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:24px 0}
+.pop-card{background:#fff;border:1px solid var(--nlv-grey);border-radius:8px;padding:14px;text-align:center}
+.pop-card .pc-val{font-family:var(--nlv-font-display);font-size:22px;color:var(--nlv-brown)}
+.pop-card .pc-label{font-size:11px;color:#888;margin-top:2px;line-height:1.4}
+.team-box{background:#faf6ef;border-radius:10px;padding:20px;margin:20px 0}
+.team-box h3{margin-top:0}
+.team-item{margin-bottom:12px;font-size:14px;line-height:1.6}
+.team-item strong{color:var(--nlv-brown)}
+.cta{background:#fff;border:2px solid var(--nlv-brown);border-radius:10px;padding:28px;margin:36px 0;text-align:center}
+.cta .cta-main{font-family:var(--nlv-font-display);font-size:20px;color:var(--nlv-brown);margin-bottom:8px}
+.cta p{font-size:14px;color:#888;margin-bottom:0}
+.sources{font-size:12px;color:#aaa;line-height:1.6;margin-top:12px}
+.sources strong{color:#999;font-weight:600}
+.footer{max-width:800px;margin:0 auto;padding:24px 2rem 48px;border-top:1px solid var(--nlv-grey);font-family:var(--nlv-font-mono);font-size:10px;color:#bbb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <span class="brand">NextLadder Ventures</span>
+  <span class="doc-type">Opportunity Brief &mdash; March 2026</span>
+</div>
+<div class="page">
+
+<!-- ======== SECTION 1: THE OPPORTUNITY (RFS) ======== -->
+
+<h1>Close the Reentry Employment Gap</h1>
+<div class="byline">A Request for Startups from NextLadder Ventures &mdash; Justice &amp; Re-Entry Market Exploration</div>
+
+<p class="lead">Every year, over 600,000 people are released from state and federal prisons in the United States. Another 9 million cycle through local jails. At release, the typical individual has <strong>$50 in gate money, no job, no ID, and a criminal record</strong> that will follow them for life. The median first-year income post-release is just $6,000. Only 40% are employed at any point in the 16 quarters following release. Meanwhile, three-quarters of US prisons offer vocational training &mdash; but the bridge between training inside and employment outside barely exists.</p>
+
+<div class="stats">
+<div class="stat"><div class="sv">600K+</div><div class="sl">Released from state &amp; federal prisons each year</div></div>
+<div class="stat"><div class="sv">$6K</div><div class="sl">Median first-year income post-release</div></div>
+<div class="stat"><div class="sv">27%</div><div class="sl">Unemployment rate among formerly incarcerated</div></div>
+<div class="stat"><div class="sv">$8B/yr</div><div class="sl">State spending on reincarceration</div></div>
+<div class="stat"><div class="sv">23%</div><div class="sl">Prison admissions for technical violations</div></div>
+</div>
+
+<p>This isn&rsquo;t because people don&rsquo;t want to work or lack skills. It&rsquo;s because the systems that prepare people inside prisons and the systems that employ people outside prisons are almost completely disconnected. A person who completes HVAC training during incarceration may discover upon release that their conviction bars them from the license they need. A person who builds a transition plan has it on paper &mdash; but nobody on the outside receives it. A person who gets a job faces a parole officer who schedules check-ins during work hours. <strong>The handoff at the gate &mdash; the single most critical transition point &mdash; has no systematic navigator, no digital infrastructure, and no warm connection between inside and outside.</strong></p>
+
+<p>Three things make this solvable now. First, <strong>the evidence tells us exactly where the bridge breaks</strong>. RAND reports ROI of $13&ndash;$20 per dollar invested in prison-based education, but recent controlled studies show that the apparent employment benefit largely disappears when self-selection is accounted for. The program alone isn&rsquo;t sufficient &mdash; what matters is the handoff, the alignment with outside labor markets, the employer connection, and recognized certifications. This means the highest-leverage intervention isn&rsquo;t building better training programs inside. It&rsquo;s building better bridges from inside to outside. Second, <strong>there&rsquo;s a paying buyer &mdash; and the ROI case is enormous</strong>. States spend $8 billion annually on reincarceration, with over $3 billion on technical violations alone. Corrections departments, workforce development boards (WIOA), and fair-chance employers all have direct financial incentives to improve post-release employment outcomes. Third, <strong>the technology moment is right</strong>. AI can now do what no caseworker can at scale: map a specific individual&rsquo;s credentials, conviction type, and release geography against 27,000+ occupational licensing restrictions, real-time employer demand, and fair-chance hiring protections across 50 states &mdash; and produce an actionable career pathway in minutes.</p>
+
+<p>We don&rsquo;t know exactly what form the winning company takes. It might be a transition planning platform sold to corrections departments that carries the plan through the gate digitally. It might be a record-aware job matching engine sold to staffing agencies and employers. It might be a scheduling coordinator sold to community supervision agencies that prevents work-supervision conflicts from becoming technical violations. It might be infrastructure &mdash; a credential-to-career pathway API that any reentry organization or workforce board can build on. What we&rsquo;re confident about is the shape of the opportunity: a transition that affects 600,000+ people a year, a $35,000-per-person annual cost of failure, institutional buyers with direct financial incentives, and a technology moment that makes credential-to-career mapping possible at scale for the first time.</p>
+
+<div class="team-box">
+<h3>The founding team</h3>
+<div class="team-item"><strong>Corrections insider:</strong> Someone who has run a reentry program inside a facility, worked as a corrections education coordinator, or built technology for a corrections agency. The procurement cycles, IT security constraints, and institutional culture are deeply specific.</div>
+<div class="team-item"><strong>Labor market &amp; workforce expert:</strong> Someone who understands employer hiring decisions, staffing agency operations, and how WIOA funding flows. The core technical problem &mdash; matching credentials + conviction types + geography to accessible careers &mdash; requires this domain knowledge.</div>
+<div class="team-item"><strong>Lived experience:</strong> Someone who has navigated the justice system personally, as a core team member whose perspective shapes product decisions. The individuals this product serves have deep, justified distrust of surveillance-adjacent tools. A product built without that perspective will fail on adoption.</div>
+</div>
+
+<p><strong>If you&rsquo;re building in this space, we want to hear from you.</strong></p>
+
+<!-- ======== SECTION 2: WHERE THIS COMES FROM ======== -->
+
+<h2><span class="sec-num">Section 2</span>Where This Comes From</h2>
+
+<h3>From mobility experiences to trigger-based journeys</h3>
+
+<p>This opportunity brief emerges from NLV&rsquo;s Justice &amp; Re-Entry market exploration, which builds on the Camber Collective / Bill &amp; Melinda Gates Foundation Mobility Experiences research (2024). That research identified 28 &ldquo;mobility experiences&rdquo; &mdash; life events that demonstrably affect an individual&rsquo;s economic situation over time &mdash; and estimated their impact on lifetime earnings. One of those experiences was <strong>&ldquo;Avoiding interactions with the criminal justice system,&rdquo;</strong> estimated at a 10% mean impact on lifetime earnings across 14 academic studies (range: 0&ndash;52%).</p>
+
+<p>That finding told NLV that criminal justice involvement matters enormously for economic mobility. But it was a single line item. It didn&rsquo;t tell us <em>when</em> in the justice trajectory the economic damage is done, which moments are recoverable, where navigators are present or absent, or what to build. The Camber research describes <strong>what</strong> matters. NLV&rsquo;s journey work describes <strong>how it happens</strong>.</p>
+
+<p>The key insight was that &ldquo;avoiding interactions with the criminal justice system&rdquo; is not a single experience &mdash; it&rsquo;s a cascade of triggering events, each activating different journeys with different barriers, navigators, and intervention points. NLV decomposed this mobility experience into <strong>10 trigger-event-based journeys</strong>, organized temporally from initial contact through long-term recovery.</p>
+
+<!-- CJ Journey Map Visual -->
+<div class="viz-panel">
+  <div class="viz-header">
+    <span class="viz-title">Criminal justice interaction journeys &mdash; 10 journeys by triggering event</span>
+    <a class="viz-link" href="cj_interaction_journeys.html" target="_blank">Open interactive ↗</a>
+  </div>
+  <div class="viz-body">
+    <div class="cj-rows">
+      <div class="cj-r"><div class="cj-dot" style="background:#534AB7"></div><div class="cj-name">1. Pre-trial navigation</div><div class="cj-trigger">Arrest</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#534AB7"></div><div class="cj-name">2. Criminal record clearance</div><div class="cj-trigger">Conviction (dual: standalone + sub-journey)</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#534AB7"></div><div class="cj-name">3. Fines and fees navigation</div><div class="cj-trigger">Conviction / minor encounter</div></div>
+      <div class="cj-r" style="background:#EEEDFE;border:1.5px solid #534AB7"><div class="cj-dot" style="background:#BA7517"></div><div class="cj-name">4. Pre-release preparation and programming</div><div class="cj-trigger">Incarceration (the bridge)</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#888780"></div><div class="cj-name">5. Re-entry (container journey)</div><div class="cj-trigger">Release from incarceration</div></div>
+      <div class="cj-r highlight"><div class="cj-dot" style="background:#993C1D"></div><div class="cj-name">6. Employment after conviction</div><div class="cj-trigger">Sub-journey of re-entry</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#185FA5"></div><div class="cj-name">7. Housing stabilization</div><div class="cj-trigger">Sub-journey of re-entry</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#0F6E56"></div><div class="cj-name">8. Benefits access after conviction</div><div class="cj-trigger">Sub-journey of re-entry</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#D4537E"></div><div class="cj-name">9. Family stabilization</div><div class="cj-trigger">Adjacent journey (different customer)</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#888780"></div><div class="cj-name">10. Juvenile justice recovery</div><div class="cj-trigger">Youth encounter (separate system)</div></div>
+    </div>
+    <div class="viz-caption">Journey 4 (pre-release preparation, highlighted in purple) is the bridge between incarceration and the re-entry container. Journey 6 (employment after conviction, highlighted in coral) is the specific sub-journey this brief focuses on. The interaction between these two journeys &mdash; what happens during preparation and how it does or doesn&rsquo;t translate to employment outcomes &mdash; is the core of the opportunity.</div>
+  </div>
+</div>
+
+<h3>Why the employment-after-conviction journey</h3>
+
+<p>The employment journey also connects to NLV&rsquo;s parallel work on benefits access. Post-incarceration benefits navigation is one of eight trigger-event journeys in the benefits access framework, where 91% of people released from prison experience food insecurity and over 20 states restrict SNAP for drug felony convictions.</p>
+
+<!-- Benefits Matrix Visual -->
+<div class="viz-panel">
+  <div class="viz-header">
+    <span class="viz-title">Benefits access journey matrix &mdash; post-incarceration as one of 8 trigger journeys</span>
+    <a class="viz-link" href="benefits_access_journey_matrix.html" target="_blank">Open interactive ↗</a>
+  </div>
+  <div class="viz-body">
+    <div class="cj-rows">
+      <div class="cj-r"><div class="cj-dot" style="background:#993C1D"></div><div class="cj-name">Benefits after job loss</div><div class="cj-trigger">Unexpected unemployment</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#993556"></div><div class="cj-name">Benefits for new parents</div><div class="cj-trigger">Pregnancy or birth</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#534AB7"></div><div class="cj-name">Benefits for disability / chronic illness</div><div class="cj-trigger">New disability or condition</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#185FA5"></div><div class="cj-name">Benefits during housing crisis</div><div class="cj-trigger">Eviction or housing loss</div></div>
+      <div class="cj-r highlight"><div class="cj-dot" style="background:#D85A30"></div><div class="cj-name">Benefits after criminal justice involvement</div><div class="cj-trigger">Release from incarceration</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#0F6E56"></div><div class="cj-name">Cross-enrollment &amp; optimization</div><div class="cj-trigger">Already in one program</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#888780"></div><div class="cj-name">Benefits maintenance &amp; retention</div><div class="cj-trigger">Renewal deadline</div></div>
+      <div class="cj-r"><div class="cj-dot" style="background:#BA7517"></div><div class="cj-name">Tax credit access for working families</div><div class="cj-trigger">Tax filing season</div></div>
+    </div>
+    <div class="viz-caption">The post-incarceration benefits journey (highlighted) sits at the intersection of NLV&rsquo;s justice &amp; re-entry thesis and its benefits access thesis. A reentry employment platform that also screens for benefits eligibility at the gate bridges both market explorations. The full interactive shows the shared navigation stages, drop-off risks, and navigator profiles for each journey.</div>
+  </div>
+</div>
+
+<p>From these ten criminal justice journeys, NLV selected the pre-release-to-employment transition for deep analysis based on several converging factors: <strong>scale</strong> (600,000+ prison releases per year, 9 million jail cycles, 3.77 million under community supervision); <strong>economic impact</strong> (27&ndash;60% unemployment, $6,000 median first-year income, income penalty of up to 30% from first conviction); <strong>system cost</strong> ($8 billion annually in reincarceration, $3B+ for technical violations alone); and the <strong>convergence of multiple mobility experiences</strong>. This journey sits at the intersection of three Camber experiences: &ldquo;avoiding criminal justice interactions&rdquo; (10% mean impact), &ldquo;obtaining a first full-time job with advancement opportunity&rdquo; (24% mean impact), and &ldquo;receiving jobs or skills training&rdquo; (19% mean impact).</p>
+
+<div class="insight-box">
+<strong>The critical research insight:</strong> Prison-based vocational training programs show high aggregate ROI ($13&ndash;$20 per dollar invested, per RAND), and three-quarters of US prisons offer them. But recent controlled studies &mdash; particularly McNeeley&rsquo;s Minnesota work &mdash; show that when self-selection is accounted for (motivated individuals choosing to participate), the apparent employment benefit largely disappears. Programs alone aren&rsquo;t sufficient. What matters as much or more is the handoff to outside labor markets, the alignment of training with accessible careers given the person&rsquo;s specific conviction type, the connection to actual employers, and the recognition of credentials earned inside. <strong>The NavTech opportunity is in the bridge, not the training itself.</strong>
+</div>
+
+<!-- ======== SECTION 3: THE JOURNEY ======== -->
+
+<h2><span class="sec-num">Section 3</span>The Journey &mdash; What Actually Happens</h2>
+
+<p>The journey arc below traces the full path from incarceration through preparation, across the gate, and into the labor market. It is organized into seven stages &mdash; three inside the facility, one at the gate, and three in the community. At each stage, trajectories can diverge toward stability or crisis depending on the quality of navigation support.</p>
+
+<h3>Who this affects each year</h3>
+
+<div class="pop-grid">
+<div class="pop-card"><div class="pc-val">~350-400K</div><div class="pc-label">Participate in prison-based education or vocational training annually</div></div>
+<div class="pop-card"><div class="pc-val">600K+</div><div class="pc-label">Released from state &amp; federal prisons each year</div></div>
+<div class="pop-card"><div class="pc-val">9M</div><div class="pc-label">Cycle through local jails annually</div></div>
+<div class="pop-card"><div class="pc-val">3.77M</div><div class="pc-label">Adults under community supervision (probation + parole) at yearend 2023</div></div>
+<div class="pop-card"><div class="pc-val">79M</div><div class="pc-label">Americans (1 in 3 adults) with a criminal record</div></div>
+</div>
+
+<!-- Journey Arc Visual -->
+<div class="viz-panel">
+  <div class="viz-header">
+    <span class="viz-title">Pre-release to employment &mdash; 7-stage journey arc</span>
+    <a class="viz-link" href="pre_release_to_employment_journey_arc.html" target="_blank">Open interactive ↗</a>
+  </div>
+  <div class="viz-body">
+    <div class="arc-stages">
+      <div class="arc-s inside"><div class="as-num">1</div><div class="as-meta"><div class="as-title">Assessment and intake</div><div class="as-detail">Skills mapping, needs identification, program placement</div></div><div class="as-right">During incarceration</div></div>
+      <div class="arc-s inside"><div class="as-num">2</div><div class="as-meta"><div class="as-title">Education and skills building</div><div class="as-detail">GED, vocational training, cognitive behavioral programs, substance abuse treatment</div></div><div class="as-right">6&ndash;24 mo pre-release</div></div>
+      <div class="arc-s inside"><div class="as-num">3</div><div class="as-meta"><div class="as-title">Transition planning</div><div class="as-detail">Resume, employer contacts, ID procurement, housing, benefits pre-enrollment, parole coordination</div></div><div class="as-right">3&ndash;6 mo pre-release</div></div>
+      <div class="arc-s gate"><div class="as-num">G</div><div class="as-meta"><div class="as-title">The gate: the handoff gap</div><div class="as-detail">Day of release. Everything built inside must survive this transition. Most often, there is no warm handoff.</div></div><div class="as-right">Day of release</div></div>
+      <div class="arc-s outside"><div class="as-num">4</div><div class="as-meta"><div class="as-title">First 72 hours: stabilization</div><div class="as-detail">Housing, phone, ID, food &mdash; without these, nothing else can begin</div></div><div class="as-right">Days 1&ndash;3</div></div>
+      <div class="arc-s outside"><div class="as-num">5</div><div class="as-meta"><div class="as-title">Supervision setup and job search</div><div class="as-detail">Establishing PO relationship while navigating disclosure, applications, and fair-chance protections</div></div><div class="as-right">Weeks 1&ndash;8</div></div>
+      <div class="arc-s outside"><div class="as-num">6</div><div class="as-meta"><div class="as-title">Employment, retention, and advancement</div><div class="as-detail">Keeping the job, navigating licensing, managing fees/fines, building toward stability</div></div><div class="as-right">Months 2&ndash;12+</div></div>
+    </div>
+    <div class="viz-caption">Three stages inside the facility (purple), one at the gate (amber, dashed), three in the community (green). The gate is the structural failure point where institutional investment either converts to community outcomes or evaporates. Half of US states have no single agency responsible for ensuring this transition happens. The full interactive version shows on-track vs. off-track outcomes, the evidence base, and navigators present at each stage.</div>
+  </div>
+</div>
+
+<p>The journey&rsquo;s defining structural tension is the <strong>work-supervision collision</strong>. People on probation must comply with an average of 12 requirements per day, with some jurisdictions imposing up to 82 conditions. These include mandatory daytime check-ins, drug testing on the officer&rsquo;s schedule, curfews, prior approval for job changes, and restrictions on associations &mdash; including with anyone who has a criminal record. In 2023, states spent an estimated $10 billion incarcerating people for supervision violations, with over $3 billion for technical violations alone &mdash; not new crimes. The most common violations are missed appointments and missed drug tests, driven by lack of transportation, work obligations, and scheduling conflicts.</p>
+
+<p>The result is a structural impossibility: people face impossible choices between providing for their families and paying supervision fees, between showing up to work and attending court-mandated programs. A tool that prevents even a fraction of these collisions from becoming violations has outsized impact on both individual outcomes and system costs.</p>
+
+<!-- ======== SECTION 4: NAVIGATOR AND PAYOR LANDSCAPE ======== -->
+
+<h2><span class="sec-num">Section 4</span>Who Can Deliver &mdash; The Navigator and Payor Landscape</h2>
+
+<p>A startup in this space needs to know <strong>who is positioned to improve outcomes</strong> and <strong>who has a financial incentive to pay for that improvement</strong>. In reentry, these are almost never the same entity. The reentry case manager who walks someone through their first week is excellently positioned but grant-funded. The corrections department that spends $35,000 per year per incarcerated person has the budget but doesn&rsquo;t touch the individual post-release. The employer who needs workers has the commercial incentive but doesn&rsquo;t understand the legal complexity.</p>
+
+<div class="viz-panel">
+<div class="viz-header">
+<span class="viz-title">Navigator and payor landscape &mdash; 6 actor categories across the journey arc</span>
+<a class="viz-link" href="navigator_payor_analysis.html" target="_blank">Open interactive ↗</a>
+</div>
+<div class="viz-body">
+<div class="nav-grid">
+<div class="nq nq-tl">
+<div class="nq-label">&uarr; Positioned + incentivized = Build here</div>
+<div class="nq-names">Fair-chance employers &middot; Staffing agencies &middot; Workforce dev boards (WIOA)</div>
+<p style="font-size:11px;color:#555;margin-top:6px;margin-bottom:0">Direct revenue tied to placement. Employers need talent; staffing agencies earn per placement; WIOA boards are funded to demonstrate employment outcomes.</p>
+</div>
+<div class="nq nq-tr">
+<div class="nq-label">Incentivized but less positioned</div>
+<div class="nq-names">Corrections departments &middot; Community supervision agencies</div>
+<p style="font-size:11px;color:#555;margin-top:6px;margin-bottom:0">Spend $8B/yr on reincarceration. Strong ROI case for tools that reduce returns. But slow procurement, security constraints, and institutional culture create adoption friction.</p>
+</div>
+<div class="nq nq-bl">
+<div class="nq-label">Positioned but needs a payor</div>
+<div class="nq-names">Reentry case managers &middot; Peer mentors &middot; Career coaches &middot; Legal aid</div>
+<p style="font-size:11px;color:#555;margin-top:6px;margin-bottom:0">Best navigators in the ecosystem. High willingness to adopt. But chronically underfunded &mdash; need subsidized tools or payor pathway through corrections/WIOA contracts.</p>
+</div>
+<div class="nq nq-br">
+<div class="nq-label">Narrow positioning + structural constraint</div>
+<div class="nq-names">Parole/probation officers &middot; Licensing boards &middot; Facility education coordinators</div>
+<p style="font-size:11px;color:#555;margin-top:6px;margin-bottom:0">POs have dual mandate (coaching vs. surveillance) that splits incentive. Licensing boards are gatekeepers, not navigators. Education coordinators are hungry for tools but constrained by facility IT.</p>
+</div>
+</div>
+<div class="viz-caption">The 2&times;2 maps positioning (proximity to the individual) against financial incentive. The most viable startup path runs through the top-right quadrant &mdash; actors who are both positioned and incentivized. The full interactive breaks this down by each of the 7 journey stages, showing specific navigators, their institutional homes, incentive ratings, and the NavTech opportunities at each seam.</div>
+</div>
+</div>
+
+<h3>Top 3 NavTech opportunities &mdash; stack-ranked by gap &times; incentive &times; ability to pay</h3>
+
+<div class="opp-grid">
+<div class="opp-card">
+<div class="opp-rank">#1</div>
+<div class="opp-name">Credential-to-career pathway mapper</div>
+<div class="opp-desc">For a given individual with a specific conviction type, in a specific release geography, with specific credentials earned during incarceration &mdash; which careers are actually accessible? Which occupational licenses can they obtain? Which are blocked? Maps the 27,000+ state-level licensing restrictions against conviction types and training programs. Prevents the failure mode where someone trains for a career they can never enter.</div>
+<div class="opp-meta">
+<div class="opp-m"><div class="om-label">Primary payor</div><div class="om-val">DOC education budgets, DOL reentry grants, workforce dev boards (WIOA)</div></div>
+<div class="opp-m"><div class="om-label">ROI case</div><div class="om-val">Directly addresses the McNeeley finding: programs don&rsquo;t work if they&rsquo;re not aligned to accessible careers. Improves conversion from training to employment.</div></div>
+</div>
+</div>
+
+<div class="opp-card">
+<div class="opp-rank">#2</div>
+<div class="opp-name">Supervision-employment scheduling coordinator</div>
+<div class="opp-desc">Sits between the PO and the individual (and optionally the employer) to identify scheduling conflicts before they become violations, propose alternatives, and document accommodations. Prevents the work-supervision collision from destroying employment.</div>
+<div class="opp-meta">
+<div class="opp-m"><div class="om-label">Primary payor</div><div class="om-val">Community supervision agencies (DOC), with the $3B+ annual cost of technical-violation reincarceration as the ROI case</div></div>
+<div class="opp-m"><div class="om-label">ROI case</div><div class="om-val">23% of prison admissions are for technical violations. Reducing that by even 5% saves hundreds of millions annually and keeps people employed.</div></div>
+</div>
+</div>
+
+<div class="opp-card">
+<div class="opp-rank">#3</div>
+<div class="opp-name">Record-aware job matching platform</div>
+<div class="opp-desc">Matches individuals to employers based on conviction type, credentials, jurisdiction-specific protections (ban-the-box, fair chance laws), and geography. Shows only positions where their record doesn&rsquo;t create automatic rejection. Handles disclosure complexity in the middle so employers get pre-vetted candidates and individuals get genuine opportunities.</div>
+<div class="opp-meta">
+<div class="opp-m"><div class="om-label">Primary payor</div><div class="om-val">Employers (as hiring/talent pipeline tool), staffing agencies, workforce dev boards (WIOA reentry grants)</div></div>
+<div class="opp-m"><div class="om-label">ROI case</div><div class="om-val">Callback rates drop 5.1% with a felony conviction. A matching tool that routes around automatic rejections and targets fair-chance employers converts more searches to placements. Most natural commercial model.</div></div>
+</div>
+</div>
+</div>
+
+<p>The common thread across all three opportunities: <strong>they operate at seams</strong> &mdash; between corrections and community, between supervision and employment, between the individual and the employer. Tools that bridge these seams serve multiple stakeholders simultaneously and are more likely to find a viable payor than tools that sit entirely within one actor&rsquo;s domain.</p>
+
+<!-- ======== SECTION 5: STATE LANDSCAPE ======== -->
+
+<h2><span class="sec-num">Section 5</span>Where to Start &mdash; The State Policy Landscape</h2>
+
+<p>Six policy dimensions determine how viable it is to build in a given state: fair-chance hiring laws and ban-the-box adoption, occupational licensing reform (how many of the 27,000+ restrictions have been eased), supervision reform and coaching-model adoption, Second Chance Act and DOL reentry grant activity, Medicaid expansion (for post-release healthcare continuity), and state-funded reentry infrastructure. The combination creates four tiers.</p>
+
+<div class="viz-panel">
+  <div class="viz-header">
+    <span class="viz-title">State policy tiering &mdash; 4 tiers across 6 policy dimensions</span>
+  </div>
+  <div class="viz-body">
+    <div class="tier-strip">
+      <div class="ts ts-1"><div class="ts-num">1</div><div class="ts-meta"><div class="ts-title">Launch here &mdash; strong reform + payor infrastructure</div><div class="ts-detail">CA, CO, NY, WA, OR, CT, MN, NJ &mdash; Fair-chance hiring, licensing reform, Medicaid expansion, coaching-model supervision, active Second Chance Act grants</div></div><div class="ts-right">~150K releases/yr</div></div>
+      <div class="ts ts-2"><div class="ts-num">2</div><div class="ts-meta"><div class="ts-title">Strong fundamentals &mdash; missing one or two dimensions</div><div class="ts-detail">IL, PA, MI, OH, VA, MA, MD, GA &mdash; Medicaid expansion, some licensing reform, but weaker fair-chance laws or supervision reform</div></div><div class="ts-right">~180K releases/yr</div></div>
+      <div class="ts ts-3"><div class="ts-num">3</div><div class="ts-meta"><div class="ts-title">High need, thin infrastructure</div><div class="ts-detail">KY, WV, NM, OK, LA, IN, MO &mdash; High incarceration rates but limited reform, thin reentry service networks, fewer fair-chance employers</div></div><div class="ts-right">~120K releases/yr</div></div>
+      <div class="ts ts-4"><div class="ts-num">4</div><div class="ts-meta"><div class="ts-title">Hardest environment &mdash; minimal reform, high incarceration</div><div class="ts-detail">TX, FL, MS, AL, SC, TN, AR &mdash; No Medicaid expansion, minimal licensing reform, surveillance-oriented supervision, high incarceration and release volumes</div></div><div class="ts-right">~200K+ releases/yr</div></div>
+    </div>
+    <div class="viz-caption">The tension mirrors the new parent brief: roughly comparable release volumes in the easiest and hardest tiers. A startup should launch in Tier 1 states where the policy infrastructure supports the product (California and Colorado have the strongest combination of fair-chance hiring, licensing reform, and supervision modernization), expand to Tier 2, and develop a different model for Tier 3&ndash;4 states where the employer and policy infrastructure is thinnest but the need is greatest. Texas and Florida together account for a disproportionate share of national releases.</div>
+  </div>
+</div>
+
+<!-- ======== SECTION 6: WHY THIS ADVANCES THE THESIS ======== -->
+
+<h2><span class="sec-num">Section 6</span>Why This Journey Advances the Broader Thesis</h2>
+
+<p>NLV&rsquo;s justice and re-entry thesis identifies three opportunity areas: civil legal access, criminal defense, and re-entry support. This startup sits squarely in re-entry support &mdash; but it also connects to and strengthens two other NLV market explorations.</p>
+
+<p><strong>On the Justice &amp; Re-Entry thesis:</strong> NLV&rsquo;s thesis documents over 27,000 state-level occupational licensing restrictions, a 93.5% service gap in expungement (only 6.5% of eligible individuals obtain it within 5 years), and 79 million Americans with criminal records affecting employment. The credential-to-career mapper and record-aware job matching platform directly address the licensing and employment barriers at the center of this thesis. A company that builds the licensing restriction database and conviction-type matching algorithms creates infrastructure that serves the entire thesis, not just one journey.</p>
+
+<p><strong>On the Benefits Access thesis:</strong> Benefits access after conviction (Journey 8 in the CJ map) is one of the eight benefits journeys NLV has identified. 91% of people released from prison experience food insecurity, and access to SNAP/TANF reduces recidivism by up to 10%. A reentry employment platform that also screens for benefits eligibility at the gate &mdash; connecting to SNAP, Medicaid, and emergency assistance alongside the job search &mdash; bridges the two theses and creates more comprehensive support for the individual.</p>
+
+<p><strong>On the Career Progression thesis:</strong> The credential-to-career mapping and occupational licensing navigation built for the reentry population extends to anyone facing licensing barriers &mdash; immigrants with foreign credentials, workers displaced by automation seeking new certifications, and the 79 million Americans with records who encounter background check barriers at any career transition point.</p>
+
+<div class="callout">
+<strong>The beachhead argument:</strong> A company that masters credential-to-career mapping for the reentry population has built infrastructure &mdash; licensing restriction databases, conviction-type matching algorithms, fair-chance employer scoring, supervision-schedule coordination &mdash; that extends to anyone with a criminal record: 79 million Americans navigating background checks, licensing barriers, and disclosure decisions throughout their careers. The reentry journey is the hardest version of a problem that affects a third of American adults. Solve it here, and the technology extends everywhere.
+</div>
+
+<!-- ======== SECTION 7: SOURCES ======== -->
+
+<h2><span class="sec-num">Section 7</span>Sources and Methodology</h2>
+
+<div class="sources">
+<p><strong>Research foundations:</strong> Camber Collective / Bill &amp; Melinda Gates Foundation, Mobility Experiences Research Series Part 1: Life Experiences that Power Lifetime Income (March 2024). NLV Justice &amp; Re-Entry Thesis Ideas (2026). NLV Customer Approach Working Document (2026). NLV Benefits Access Market Exploration (2026). NLV Low-Income Population Memo (February 2026). NLV Journey Development documents: Criminal Justice Interaction Journeys, Employment After Conviction Deep Dive, Housing Stabilization Deep Dive.</p>
+
+<p><strong>Incarceration and release data:</strong> Bureau of Justice Statistics, Prisoners in 2023 &mdash; Statistical Tables. BJS, Probation and Parole in the United States, 2023. ASPE, Incarceration &amp; Reentry. Prison Policy Initiative, Mass Incarceration: The Whole Pie 2023. The Sentencing Project, Mass Incarceration Trends (2024).</p>
+
+<p><strong>Employment outcomes:</strong> Urban Institute, Employment after Prison: A Longitudinal Study of Releasees in Three States. Brookings Institution, A Better Path Forward for Criminal Justice: Prisoner Reentry (2022) and Training and Employment for Correctional Populations (2024). RAND Corporation prison education meta-analysis. McNeeley, S., The Effects of Vocational Education on Recidivism and Employment (2023). van Tiem, B., Can prisons move people into better jobs? (Criminology, 2026). Center for American Progress, How To Improve Employment Outcomes for Young Adults Leaving Incarceration (2024).</p>
+
+<p><strong>Supervision and technical violations:</strong> Council of State Governments Justice Center, Supervision Violations and Their Impact on Incarceration (2025). Prison Policy Initiative, One Size Fits None: How Standard Conditions of Probation Set People Up to Fail (2024). Vera Institute of Justice, Unreasonable Probation Requirements Are Sending People to Jail (2025). Equal Justice Initiative, Probation and Parole Drive Mass Incarceration (2022).</p>
+
+<p><strong>Occupational licensing:</strong> National Conference of State Legislatures, occupational licensing reform tracking. Agan &amp; Starr (2017), callback rate studies. Waldfogel (1994), conviction income penalty studies. NLV justice thesis internal analysis of 27,000+ state-level restrictions.</p>
+
+<p><strong>Population sizing:</strong> The 600,000+ annual prison releases figure comes from BJS and ASPE. The 9 million jail cycles figure comes from ASPE. The 3.77 million under community supervision figure comes from BJS Probation and Parole in the United States, 2023 (3,103,400 on probation + 668,600 on parole at yearend 2023). The 79 million Americans with criminal records figure comes from the Sentencing Project and NLV&rsquo;s justice thesis. The 350,000&ndash;400,000 annual training participants is estimated from BJS education program participation data and the 58% participation rate reported by the Center for American Progress.</p>
+</div>
+
+<div class="cta">
+  <div class="cta-main">Building in this space?</div>
+  <p>If you&rsquo;re working on reentry employment technology, credential-to-career mapping, supervision coordination tools, fair-chance hiring platforms, or navigator enablement for justice-involved populations &mdash; we want to hear from you.</p>
+</div>
+
+</div>
+
+<div class="footer">
+<span>NextLadder Ventures &mdash; Justice &amp; Re-Entry Market Exploration</span>
+<span>Draft &mdash; March 2026</span>
+</div>
+
+</body>
+</html>

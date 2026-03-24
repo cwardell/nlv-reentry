@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criminal Justice Interaction Journeys — NextLadder Ventures</title>
+<style>
+:root{
+--nlv-white:#FFF8EF;--nlv-black:#190501;--nlv-grey:#D4C8BF;--nlv-brown:#6E2B21;
+--nlv-violet:#C2A0F1;--nlv-blue:#85DEFF;--nlv-green:#BDE998;--nlv-orange:#FFA560;--nlv-yellow:#FFE284;
+--nlv-font-body:"Inter","Helvetica Neue",Arial,sans-serif;
+--nlv-font-display:"Courier New","Courier",monospace;
+--nlv-font-mono:"JetBrains Mono","Fira Code","Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--nlv-font-body);background:var(--nlv-white);color:var(--nlv-black);padding:2rem;max-width:900px;margin:0 auto}
+.branding{font-family:var(--nlv-font-mono);font-size:11px;color:var(--nlv-brown);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;padding-bottom:12px;border-bottom:2px solid var(--nlv-brown)}
+h1{font-family:var(--nlv-font-display);font-size:28px;font-weight:400;color:var(--nlv-brown);margin-bottom:4px}
+.subtitle{font-size:14px;color:#888;margin-bottom:6px}
+.desc{font-size:14px;color:#666;line-height:1.6;margin-bottom:20px}
+.mob-exp{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:8px;background:#fff;border:1px solid var(--nlv-grey);margin-bottom:24px}
+.mob-exp .me-label{font-family:var(--nlv-font-mono);font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px}
+.mob-exp .me-name{font-size:14px;font-weight:600;color:var(--nlv-brown)}
+.mob-exp .me-stat{font-family:var(--nlv-font-display);font-size:20px;color:var(--nlv-brown);margin-left:auto}
+.mob-exp .me-stat-label{font-size:10px;color:#999}
+.timeline-label{font-family:var(--nlv-font-mono);font-size:10px;color:#999;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;margin-top:24px}
+.phase-bar{display:flex;gap:2px;margin-bottom:16px}
+.phase-bar .pb{flex:1;text-align:center;padding:8px 4px;border-radius:6px;font-size:11px;font-weight:600}
+.pb-pre{background:#EEEDFE;color:#3C3489}
+.pb-conv{background:#FAEEDA;color:#854F0B}
+.pb-inc{background:#FAECE7;color:#712B13}
+.pb-release{background:#E1F5EE;color:#085041}
+.pb-adj{background:#f0ebe4;color:#888}
+.journeys{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.j-row{display:flex;align-items:stretch;gap:10px;cursor:pointer;border-radius:10px;padding:12px 14px;border:1px solid var(--nlv-grey);transition:all .25s;background:#fff}
+.j-row:hover{border-color:#aaa;background:#fdfcf9}
+.j-row.sel{border-color:var(--nlv-brown);background:var(--nlv-white);box-shadow:0 0 0 1px var(--nlv-brown)}
+.j-row .j-dot{width:6px;min-height:100%;border-radius:3px;flex-shrink:0}
+.j-row .j-body{flex:1;min-width:0}
+.j-row .j-num{font-family:var(--nlv-font-mono);font-size:10px;color:#999}
+.j-row .j-name{font-size:14px;font-weight:600;color:var(--nlv-black);margin-top:1px}
+.j-row .j-trigger{font-size:12px;color:#888;margin-top:2px}
+.j-row .j-type{font-family:var(--nlv-font-mono);font-size:10px;padding:3px 8px;border-radius:10px;margin-top:4px;display:inline-block}
+.j-type-standalone{background:#EEEDFE;color:#3C3489}
+.j-type-bridge{background:#FAEEDA;color:#854F0B}
+.j-type-container{background:#f0ebe4;color:#888}
+.j-type-sub{background:#FAECE7;color:#712B13}
+.j-type-adjacent{background:#FBEAF0;color:#72243E}
+.j-type-separate{background:#f0ebe4;color:#888}
+.indent{margin-left:24px}
+.container-label{font-family:var(--nlv-font-mono);font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;margin:12px 0 6px 0;padding-left:14px;border-left:2px solid var(--nlv-grey)}
+.detail-panel{display:none;margin:12px 0 20px;padding:18px 20px;border-radius:10px;background:#fff;border:1px solid var(--nlv-brown)}
+.detail-panel.vis{display:block}
+.dp-title{font-size:16px;font-weight:600;color:var(--nlv-brown);margin-bottom:6px}
+.dp-question{font-size:14px;color:#555;line-height:1.7;margin-bottom:12px;font-style:italic}
+.dp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.dp-stat{text-align:center;padding:10px;border-radius:6px;background:#faf6ef}
+.dp-stat .ds-val{font-family:var(--nlv-font-display);font-size:18px;color:var(--nlv-brown)}
+.dp-stat .ds-label{font-size:10px;color:#999;margin-top:2px;line-height:1.3}
+.dp-desc{font-size:13px;color:#666;line-height:1.7;margin-bottom:10px}
+.dp-navs{margin-top:10px}
+.dp-nav-label{font-family:var(--nlv-font-mono);font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.dp-nav-pills{display:flex;flex-wrap:wrap;gap:4px}
+.dp-nav-pill{font-size:11px;padding:4px 10px;border-radius:12px;background:#f0ebe4;color:#888}
+.dp-connections{margin-top:10px;font-size:12px;color:#888;line-height:1.6}
+.dp-connections strong{color:var(--nlv-brown)}
+.note{font-size:12px;color:#aaa;margin-top:20px;line-height:1.5;font-style:italic;border-top:1px solid var(--nlv-grey);padding-top:16px}
+.footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--nlv-grey);font-family:var(--nlv-font-mono);font-size:10px;color:#bbb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="branding">NextLadder Ventures — Economic Mobility Journey Framework</div>
+<h1>Criminal justice interaction journeys</h1>
+<p class="subtitle">Mapping recovery and mitigation journeys from arrest through long-term reintegration</p>
+<p class="desc">NLV decomposed the Camber Collective mobility experience "Avoiding interactions with the criminal justice system" into 10 trigger-event journeys. Click any journey to see its framing question, key statistics, navigators, and connections to other mobility experiences.</p>
+
+<div class="mob-exp">
+<div>
+<div class="me-label">Camber mobility experience</div>
+<div class="me-name">Avoiding interactions with the criminal justice system</div>
+</div>
+<div style="text-align:right">
+<div class="me-stat">10%</div>
+<div class="me-stat-label">Mean impact on lifetime earnings (14 studies, range 0–52%)</div>
+</div>
+</div>
+
+<div class="timeline-label">Temporal flow</div>
+<div class="phase-bar">
+<div class="pb pb-pre">Pre-trial</div>
+<div class="pb pb-conv">Conviction</div>
+<div class="pb pb-inc">Incarceration</div>
+<div class="pb pb-release">Re-entry &amp; recovery</div>
+<div class="pb pb-adj">Adjacent</div>
+</div>
+
+<div class="journeys" id="journeys"></div>
+<div class="detail-panel" id="detail"></div>
+
+<p class="note">These 10 journeys are not exhaustive — they represent the highest-impact, most navigable recovery pathways identified through NLV's research. Journeys can nest (sub-journeys within the re-entry container), overlap (record clearance is both standalone and a sub-journey), and have different resolution levels. The pre-release preparation bridge (Journey 4) and employment after conviction (Journey 6) are the focus of NLV's "Close the Reentry Employment Gap" opportunity brief. Source: Camber Collective / Bill & Melinda Gates Foundation, Mobility Experiences Research Series Part 1 (2024); NLV Justice & Re-Entry Thesis (2026); NLV Customer Approach Working Document (2026).</p>
+
+<div class="footer">
+<span>NextLadder Ventures — Justice & Re-Entry Market Exploration</span>
+<span>Draft — March 2026</span>
+</div>
+
+<script>
+var data=[
+{num:1,name:"Pre-trial navigation",trigger:"Arrest",color:"#534AB7",type:"Standalone",typeClass:"j-type-standalone",indent:false,
+question:"Following an arrest, can we support someone to secure release, maintain employment and housing stability during the case, and access adequate legal representation — so that the arrest itself doesn't become the economic derailment point?",
+stats:[{v:"$29K",l:"Lifetime income loss from pre-trial detention"},{v:"13%",l:"Less likely to be employed 2 yrs after bail hearing if detained"},{v:"80%",l:"Criminal defendants relying on inadequate public defense"}],
+desc:"Defendants detained pre-trial lose roughly $29,000 in lifetime income and are 13% less likely to be employed two years after their bail hearing. With 80% of criminal defendants relying on inadequate public defense, the quality of navigation at this stage can determine whether an arrest becomes a conviction.",
+navs:["Public defender","Bail fund org","Pre-trial services officer","Community bond org"],
+connections:"Directly feeds into record clearance (Journey 2) and fines/fees (Journey 3) if conviction occurs. Strong pre-trial navigation can prevent the need for all downstream journeys."},
+{num:2,name:"Criminal record clearance",trigger:"Conviction (dual: standalone + sub-journey of re-entry)",color:"#534AB7",type:"Dual",typeClass:"j-type-standalone",indent:false,
+question:"Following a criminal conviction, can we help someone navigate the process to clear their record as soon as possible?",
+stats:[{v:"93.5%",l:"Service gap — only 6.5% obtain expungement within 5 years of eligibility"},{v:"99%",l:"Non-conviction rate for new felonies within 5 yrs of expungement"},{v:"37",l:"States with felony expungement eligibility"}],
+desc:"Expungement eligibility exists in 37 states for felony convictions, yet only 6.5% of eligible individuals obtain expungement within 5 years — a 93.5% service gap. The impact is dramatic: those with expunged records show a 99% non-conviction rate for new felonies within 5 years. This journey operates both as a standalone path and as a sub-journey within re-entry.",
+navs:["Legal aid attorney","Expungement clinic","Court navigator","Paralegal"],
+connections:"Intersects directly with employment (Journey 6) — expungement eliminates the employer callback penalty — and housing (Journey 7) — clearing a record can remove the housing barrier entirely."},
+{num:3,name:"Fines and fees navigation",trigger:"Conviction or minor court encounter",color:"#534AB7",type:"Dual",typeClass:"j-type-standalone",indent:false,
+question:"Following a conviction or even a traffic/municipal court encounter, can we help someone manage and resolve accumulating fines, fees, restitution, and surcharges that can spiral into license suspensions, warrants, and deeper system involvement?",
+stats:[{v:"$170–$917",l:"Annual supervision fee range across jurisdictions"},{v:"10M+",l:"People with suspended licenses for unpaid fines/fees"},{v:"$3B+",l:"Annual cost of incarcerating people for technical violations"}],
+desc:"Fines, fees, restitution, and surcharges can spiral into license suspensions, warrants, and deeper system involvement. Supervision fees alone range from $170 to $917 per year. When people can't pay, the penalties compound — a missed payment becomes a warrant, which becomes an arrest, which becomes reincarceration.",
+navs:["Legal aid attorney","Financial counselor","Court navigator","Fines/fees clinic"],
+connections:"Directly compounds the employment journey (Journey 6) — unpaid fees compete with earnings for basic needs and can trigger violations that lead to reincarceration, erasing employment progress."},
+{num:4,name:"Pre-release preparation and programming",trigger:"Incarceration",color:"#BA7517",type:"Bridge",typeClass:"j-type-bridge",indent:false,
+question:"Following incarceration, and ideally well before a release date, can we support someone to access and complete educational, vocational, and rehabilitative programming during their time inside — and connect those achievements to concrete post-release plans — so they exit with the readiness and credentials to navigate re-entry successfully?",
+stats:[{v:"75%",l:"Of US prisons offer vocational training"},{v:"40%",l:"Employed at any point in 16 quarters post-release"},{v:"$6K",l:"Median first-year income post-release"}],
+desc:"This journey sits temporally before the re-entry container activates and feeds into every sub-journey within it. Only 40% of formerly incarcerated people are employed at any point in the 16 quarters after release. Structured programs have shown high ROI ($13–$20 per dollar) but recent controlled studies show the employment benefit largely disappears when self-selection is accounted for — the handoff to outside labor markets matters as much or more than the training itself.",
+navs:["Corrections education coordinator","Vocational instructor","Reentry coordinator","Case manager"],
+connections:"This is the bridge. It feeds directly into the re-entry container (Journey 5) and every sub-journey within it. The quality of preparation here shapes housing, employment, benefits, and record clearance outcomes downstream. Focus of NLV's 'Close the Reentry Employment Gap' opportunity brief."},
+{num:5,name:"Re-entry (container journey)",trigger:"Release from incarceration",color:"#888780",type:"Container",typeClass:"j-type-container",indent:false,
+question:"Following a period of incarceration, can we support someone to successfully stabilize their lives and avoid a return to prison?",
+stats:[{v:"27%",l:"3-year reincarceration rate (2019 cohort)"},{v:"$8B",l:"Annual state spending on reincarceration"},{v:"600K+",l:"Released from state & federal prisons each year"}],
+desc:"This is the broadest journey and nests several sub-journeys within it: employment after conviction, housing stabilization, benefits access, record clearance, and fines/fees navigation. The national 3-year reincarceration rate is 27%, and states spent an estimated $8 billion on reincarceration costs for people released in 2022.",
+navs:["Reentry case manager","Parole/probation officer","Peer mentor","Social worker"],
+connections:"Container for Journeys 6–8. Fed by the pre-release bridge (Journey 4). Record clearance (Journey 2) and fines/fees (Journey 3) also operate as sub-journeys within this container."},
+{num:6,name:"Employment after conviction",trigger:"Sub-journey of re-entry",color:"#993C1D",type:"Sub-journey",typeClass:"j-type-sub",indent:true,
+question:"Can we help someone navigate the specific barriers to finding and sustaining employment — including occupational licensing restrictions (over 27,000 state-level restrictions), employer bias, and 'ban the box' compliance?",
+stats:[{v:"27–60%",l:"Unemployment rate post-release"},{v:"27K+",l:"State occupational licensing restrictions"},{v:"5.1%",l:"Decrease in callback rates with felony conviction"},{v:"3.4",l:"Average jobs in 4 years post-release"}],
+desc:"Formerly incarcerated people face 27–60% unemployment and a median first-year post-release income of just $6,000. Over 27,000 state-level occupational licensing restrictions, employer bias, and the structural conflict between supervision requirements and work schedules create a uniquely hostile labor market. This is the primary focus of NLV's opportunity brief.",
+navs:["Career coach","Workforce development specialist","Reentry case manager","Legal aid","Parole officer","Employer liaison"],
+connections:"Directly intersects with housing (Journey 7) — without income, housing is unsustainable; without housing, job searching is impossible. Record clearance (Journey 2) eliminates the callback penalty. Fines/fees (Journey 3) compete with earnings. Maps to three Camber experiences: CJ interactions (10%), first full-time job (24%), job training (19%)."},
+{num:7,name:"Housing stabilization",trigger:"Sub-journey of re-entry",color:"#185FA5",type:"Sub-journey",typeClass:"j-type-sub",indent:true,
+question:"Can we help someone secure and maintain stable housing after a conviction or incarceration?",
+stats:[{v:"10x",l:"More likely to be homeless than general population"},{v:"79%",l:"Denied housing due to criminal record"},{v:"1,300+",l:"Criminal record-related barriers to housing"},{v:"8%",l:"Mean impact on lifetime earnings (housing access)"}],
+desc:"Housing is the prerequisite journey — nearly every other recovery journey depends on it. Without a stable address, it is extremely difficult to search for employment, comply with parole requirements, access benefits, or maintain mental health stability. At least 85% of PHAs conduct criminal background checks, and over 1,300 record-related barriers to housing exist at state and local levels.",
+navs:["Housing counselor (HUD-certified)","Legal aid attorney","Reentry case manager","Social worker","Benefits enrollment specialist"],
+connections:"Mutually dependent with employment (Journey 6). Directly shaped by the quality of pre-release preparation (Journey 4). Maps to the Camber experience 'accessing stable affordable housing' (8% mean impact)."},
+{num:8,name:"Benefits access after conviction",trigger:"Sub-journey of re-entry",color:"#0F6E56",type:"Sub-journey",typeClass:"j-type-sub",indent:true,
+question:"Can we help someone navigate eligibility for and enrollment in public benefits — particularly SNAP, TANF, and Medicaid — given conviction-based restrictions?",
+stats:[{v:"91%",l:"Food insecurity rate post-release"},{v:"20+",l:"States restricting SNAP for drug felony convictions"},{v:"10%",l:"Recidivism reduction from SNAP/TANF access"}],
+desc:"Over 20 states still restrict SNAP access for drug felony convictions, 91% of people released from prison experience food insecurity, and access to SNAP/TANF reduces recidivism by up to 10%. This journey sits at the intersection of NLV's justice thesis and its benefits access thesis — it's one of eight trigger-event journeys in the benefits access framework.",
+navs:["Benefits enrollment specialist","Reentry case manager","Social worker","211 operator"],
+connections:"Bridges NLV's justice and benefits access theses. Maps to the Camber experience 'accessing public benefits and programs' (6% mean impact). Cross-enrollment optimization is a high-leverage opportunity here."},
+{num:9,name:"Family stabilization during/after incarceration",trigger:"Family member's incarceration (adjacent — different customer)",color:"#D4537E",type:"Adjacent",typeClass:"j-type-adjacent",indent:false,
+question:"Can we support the remaining family — especially children and partners — to maintain economic stability, access benefits, navigate custody matters, and manage trauma?",
+stats:[{v:"113M",l:"Adults with an immediate family member who has been incarcerated"},{v:"50%",l:"Reduction in odds of completing high school for children of incarcerated parents"},{v:"1 in 28",l:"Children with a parent currently behind bars"}],
+desc:"With 113 million adults having an immediate family member who has been incarcerated and parental incarceration reducing a child's odds of completing high school by 50%, this journey recognizes that harms extend beyond the directly involved individual. The customer here is different — it's the family left behind — but the economic mobility impact is substantial.",
+navs:["Social worker","School counselor","Family court navigator","Legal aid","Child welfare advocate"],
+connections:"Adjacent to the main CJ journey arc but affects a much larger population (113M adults). The family's economic stability during incarceration shapes re-entry outcomes. Maps to Camber experiences around childhood stability and parental support."},
+{num:10,name:"Juvenile justice recovery",trigger:"Youth encounter with the justice system",color:"#888780",type:"Separate system",typeClass:"j-type-separate",indent:false,
+question:"Following a youth's encounter with the juvenile justice system, can we support them and their family to stay on track academically, maintain social connections, and avoid cascading effects?",
+stats:[{v:"$5K–$8K",l:"Lower annual adult earnings from youth arrest"},{v:"58%",l:"Of incarcerated youth participated in education programs"},{v:"33%",l:"Less likely to be rearrested with early release programs"}],
+desc:"Distinct from adult re-entry because interventions center on educational continuity, family engagement, and identity development. Youth who were arrested at least once during childhood had about $5,000–$8,000 less in earnings per year as adults. The juvenile justice system operates separately but feeds into the adult system for those who aren't diverted.",
+navs:["Juvenile defense attorney","School counselor","Youth case manager","Family advocate","Peer mentor"],
+connections:"Separate system from adult CJ but can feed into it. Maps to Camber experiences around educational continuity and adolescent development. Distinct navigator ecosystem centered on schools and families rather than corrections."}
+];
+
+var jDiv=document.getElementById('journeys');
+var detDiv=document.getElementById('detail');
+var sel=-1;
+
+var containerInserted=false;
+data.forEach(function(d,i){
+if(i===5 && !containerInserted){
+var label=document.createElement('div');
+label.className='container-label';
+label.textContent='Sub-journeys within the re-entry container';
+jDiv.appendChild(label);
+containerInserted=true;
+}
+if(i===8 && containerInserted){
+var label2=document.createElement('div');
+label2.className='container-label';
+label2.textContent='Adjacent and separate journeys';
+jDiv.appendChild(label2);
+}
+var row=document.createElement('div');
+row.className='j-row'+(d.indent?' indent':'');
+row.innerHTML='<div class="j-dot" style="background:'+d.color+'"></div><div class="j-body"><div class="j-num">Journey '+d.num+'</div><div class="j-name">'+d.name+'</div><div class="j-trigger">'+d.trigger+'</div><span class="j-type '+d.typeClass+'">'+d.type+'</span></div>';
+row.onclick=function(){pick(i)};
+jDiv.appendChild(row);
+});
+
+function pick(i){
+sel=sel===i?-1:i;
+var rows=document.querySelectorAll('.j-row');
+for(var j=0;j<rows.length;j++) rows[j].classList.toggle('sel',j===sel);
+if(sel<0){detDiv.classList.remove('vis');return;}
+detDiv.classList.add('vis');
+var d=data[sel];
+var h='<div class="dp-title">Journey '+d.num+': '+d.name+'</div>';
+h+='<div class="dp-question">'+d.question+'</div>';
+h+='<div class="dp-stats">';
+for(var s=0;s<d.stats.length;s++){
+h+='<div class="dp-stat"><div class="ds-val">'+d.stats[s].v+'</div><div class="ds-label">'+d.stats[s].l+'</div></div>';
+}
+h+='</div>';
+h+='<div class="dp-desc">'+d.desc+'</div>';
+h+='<div class="dp-navs"><div class="dp-nav-label">Key navigators</div><div class="dp-nav-pills">';
+for(var n=0;n<d.navs.length;n++){
+h+='<span class="dp-nav-pill">'+d.navs[n]+'</span>';
+}
+h+='</div></div>';
+h+='<div class="dp-connections"><strong>Connections:</strong> '+d.connections+'</div>';
+detDiv.innerHTML=h;
+detDiv.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+</script>
+</body>
+</html>

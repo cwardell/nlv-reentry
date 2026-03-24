@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Release to Employment Journey Arc — NextLadder Ventures</title>
+<style>
+:root{
+--nlv-white:#FFF8EF;--nlv-black:#190501;--nlv-grey:#D4C8BF;--nlv-brown:#6E2B21;
+--nlv-font-body:"Inter","Helvetica Neue",Arial,sans-serif;
+--nlv-font-display:"Courier New","Courier",monospace;
+--nlv-font-mono:"JetBrains Mono","Fira Code","Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--nlv-font-body);background:var(--nlv-white);color:var(--nlv-black);padding:2rem;max-width:900px;margin:0 auto}
+.branding{font-family:var(--nlv-font-mono);font-size:11px;color:var(--nlv-brown);letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;padding-bottom:12px;border-bottom:2px solid var(--nlv-brown)}
+h1{font-family:var(--nlv-font-display);font-size:28px;font-weight:400;color:var(--nlv-brown);margin-bottom:4px}
+.subtitle{font-size:14px;color:#888;margin-bottom:6px}
+.desc{font-size:14px;color:#666;line-height:1.6;margin-bottom:20px}
+.legend{display:flex;gap:16px;font-size:12px;color:#888;margin-bottom:16px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend .ld{width:12px;height:12px;border-radius:3px}
+.expand-all{font-family:var(--nlv-font-mono);font-size:11px;color:var(--nlv-brown);cursor:pointer;margin-bottom:16px;text-decoration:underline;text-underline-offset:3px;letter-spacing:.3px}
+.phase{padding:14px 16px;border-radius:10px;margin-bottom:3px}
+.phase-head{display:flex;align-items:center;gap:10px;cursor:pointer}
+.phase-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--nlv-font-mono);font-size:13px;font-weight:600;color:#fff;flex-shrink:0}
+.phase-title{font-size:14px;font-weight:600;color:var(--nlv-black);flex:1}
+.phase-time{font-family:var(--nlv-font-mono);font-size:11px;color:#999}
+.phase-body{display:none;padding-left:40px;margin-top:10px}
+.phase.open .phase-body{display:block}
+.phase-desc{font-size:13px;color:#666;line-height:1.7;margin-bottom:12px}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.track{padding:12px 14px;border-radius:8px;font-size:12px;line-height:1.6}
+.track-on{background:#e8f5e2;color:#2a5a1a}
+.track-off{background:#fce8e2;color:#712B13}
+.track-label{font-family:var(--nlv-font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:5px;opacity:.7}
+.handoff{padding:14px 16px;border-radius:8px;border:1.5px dashed #BA7517;background:rgba(186,117,23,0.04);margin:4px 0}
+.handoff-title{font-size:13px;font-weight:600;color:#854F0B;margin-bottom:4px}
+.handoff-desc{font-size:12px;color:#854F0B;line-height:1.6;opacity:.85}
+.evidence{margin-top:10px;padding:10px 12px;border-radius:8px;background:#faf6ef;font-size:12px;color:#888;line-height:1.6}
+.evidence strong{font-weight:600;color:var(--nlv-black)}
+.nav-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.nav-pill{font-family:var(--nlv-font-mono);font-size:10px;padding:4px 10px;border-radius:12px;background:#f0ebe4;color:#888}
+.note{font-size:12px;color:#aaa;margin-top:24px;line-height:1.5;font-style:italic;border-top:1px solid var(--nlv-grey);padding-top:16px}
+.footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--nlv-grey);font-family:var(--nlv-font-mono);font-size:10px;color:#bbb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="branding">NextLadder Ventures — Justice & Re-Entry Market Exploration</div>
+<h1>From inside to outside: the pre-release to employment journey arc</h1>
+<p class="subtitle">Tracing the full path from incarceration through preparation, across the gate, and into the labor market</p>
+<p class="desc">Seven stages — three inside the facility, one at the gate, and three in the community — showing where the handoff breaks down and where trajectories diverge. Click a stage to expand its on-track and off-track outcomes, the evidence base, and the navigators who should be present.</p>
+<div class="legend">
+<span><span class="ld" style="background:#534AB7"></span> Inside the facility</span>
+<span><span class="ld" style="background:#BA7517;border:1.5px dashed #854F0B"></span> The gate (handoff gap)</span>
+<span><span class="ld" style="background:#0F6E56"></span> In the community</span>
+<span><span class="ld" style="background:#2a5a1a"></span> On-track outcome</span>
+<span><span class="ld" style="background:#993C1D"></span> Off-track outcome</span>
+</div>
+<div class="expand-all" onclick="toggleAll()">Expand all stages</div>
+<div id="timeline"></div>
+<p class="note">This journey arc synthesizes findings from Brookings, RAND, Center for American Progress, Bureau of Justice Statistics, NLV's justice and re-entry thesis, and the Mobility Experiences research. The evidence on prison-based vocational training is notably mixed — ROI is high ($13–$20 per $1 invested) but controlled studies show that much of the apparent benefit may reflect self-selection rather than program effect. The handoff gap at the gate is consistently identified as a critical failure point across the literature. Source: Camber Collective / Bill & Melinda Gates Foundation (2024); NLV Justice & Re-Entry Thesis (2026); NLV Employment After Conviction Journey Deep Dive (2026).</p>
+<div class="footer">
+<span>NextLadder Ventures — Justice & Re-Entry Market Exploration</span>
+<span>Draft — March 2026</span>
+</div>
+<script>
+var phases=[
+{num:"1",title:"Assessment and intake",time:"During incarceration",color:"#534AB7",bg:"rgba(83,74,183,0.05)",desc:"The journey begins when an individual enters the correctional system and undergoes assessment. Risk and needs tools identify education level, work history, substance use, and mental health needs. This assessment should drive program placement — but often doesn't.",on:"Assessed within 30 days. Educational gaps identified. Matched to vocational program aligned with labor market demand and licensing eligibility post-release.",off:"Assessment delayed months or skipped. Placed in available program, not matched one. No consideration of post-release licensing barriers for their conviction type.",evidence:"<strong>58% of incarcerated young people</strong> participated in an education program since admission — signaling strong demand. But CAP focus groups found demand sharply exceeded supply, with <strong>multiyear waitlists</strong> for vocational training.",navs:["Corrections counselor","Education coordinator","Classification officer"]},
+{num:"2",title:"Education and skills building",time:"6–24 months pre-release",color:"#534AB7",bg:"rgba(83,74,183,0.05)",desc:"The core preparation phase: GED completion, vocational training, cognitive behavioral programs, and substance abuse treatment. Three-quarters of US prisons offer vocational training, but quality, capacity, and alignment with outside labor markets vary enormously.",on:"Completes GED or vocational certificate. Earns industry-recognized credential. Participates in cognitive behavioral therapy. Training aligns with accessible career paths given conviction type.",off:"Placed on waitlist and never enrolled. Or completes training for a field their conviction bars them from. No credential earned. No behavioral programming.",evidence:"RAND found <strong>$19.62 ROI for prison-based education</strong> and $13.21 for vocational training. But McNeeley's controlled study shows <strong>no significant difference</strong> in employment outcomes when self-selection is accounted for. Work-release programs showed the clearest employment gains.",navs:["Vocational instructor","GED teacher","Substance abuse counselor","Program coordinator"]},
+{num:"3",title:"Transition planning",time:"3–6 months pre-release",color:"#BA7517",bg:"rgba(186,117,23,0.05)",desc:"The bridge-building phase that should connect inside achievements to outside resources. Includes resume development, employer contact, ID procurement, housing search, benefits pre-enrollment, and parole plan coordination. This is where the handoff is supposed to be constructed — and where it most often fails.",on:"Has a written transition plan. Resume built around in-facility credentials. Employer contacts initiated. ID documents ordered. Housing identified. Benefits eligibility pre-screened. PO assigned and introduced before release.",off:"No transition plan. No resume. No ID. No housing lined up. No idea what supervision conditions will look like. First contact with PO happens after release. No connection to any community organization.",evidence:"A 2015 national survey found that <strong>almost half of states reported no single government agency is responsible</strong> for ensuring incarcerated people transition successfully to an educational or vocational setting.",navs:["Reentry coordinator","Case manager","Social worker","Parole board liaison"]},
+{num:"G",title:"The gate: the handoff gap",time:"Day of release",color:"#BA7517",bg:"rgba(186,117,23,0.08)",isHandoff:true,desc:"This is the single most critical transition point. An individual walks out with whatever they've built inside — credentials, plans, connections — and must carry it across the threshold into a completely different environment. In most cases, there is no warm handoff between the two.",on:"Released to a specific address with transportation arranged. Has ID, phone, and list of first-week appointments. Reentry case manager is expecting them. Employer interview scheduled.",off:"Released with $50, no phone, no ID, no transportation. Transition plan (if it existed) is a piece of paper. No one on the outside is expecting them.",evidence:"<strong>Median first-year income post-release: $6,000.</strong> Average time unemployed: 6+ months. Only 55% have any earnings in the first year. <strong>The gate is where institutional investment either translates to outcomes or evaporates.</strong>",navs:["No one (most common)","Reentry case manager (if connected)","Family member (if available)"]},
+{num:"4",title:"First 72 hours: stabilization",time:"Days 1–3 post-release",color:"#0F6E56",bg:"rgba(15,110,86,0.04)",desc:"The acute crisis window. Without housing, a phone, ID, and food, nothing else can begin. This is where the absence of transition planning is felt most intensely.",on:"Arrives at arranged housing. Activates phone. Confirms first PO meeting and any scheduled appointments. Has enough cash or benefits access to eat and travel for the first week.",off:"Spends first night in shelter or on the street. No phone means no way to contact PO, employers, or services. No ID means can't apply for anything. Immediate focus shifts entirely to survival.",evidence:"<strong>Formerly incarcerated people are 10x more likely to be homeless</strong> than the general population. 18–22% experience homelessness within months of reentry.",navs:["Reentry case manager","Shelter intake worker","Peer mentor"]},
+{num:"5",title:"Supervision setup and job search",time:"Weeks 1–8",color:"#0F6E56",bg:"rgba(15,110,86,0.04)",desc:"Two parallel processes begin: establishing the supervision relationship (which sets structural constraints) and starting the job search (which must operate within those constraints). The interaction between these two is the defining tension of this journey.",on:"PO adopts coaching orientation, adjusts reporting schedule for employment. Job search targets fair-chance employers matched to credentials. Disclosure strategy planned.",off:"PO imposes 28+ conditions including daytime check-ins. Job search is unfocused — applies broadly, gets rejected repeatedly. Doesn't understand fair-chance protections. Callbacks drop 5.1%.",evidence:"<strong>People on probation must comply with an average of 12 requirements per day.</strong> Up to 82 conditions in some jurisdictions. 70% of Denver revocations were for technical violations — most commonly missed appointments.",navs:["Parole/probation officer","Career coach","Reentry case manager","Legal aid"]},
+{num:"6",title:"Employment, retention, and advancement",time:"Months 2–12+",color:"#0F6E56",bg:"rgba(15,110,86,0.04)",desc:"If employment is secured, the journey shifts to retention and advancement. Occupational licensing barriers, the ongoing supervision burden, and the financial juggle of fees/fines/basic needs determine whether initial employment becomes stable income or another setback.",on:"Retains first job 3+ months. PO supports schedule. Begins paying down fines/fees. Pursues licensing or advancement. Record clearance process started. Income stabilizes.",off:"Loses first job to scheduling conflict with supervision. Or hits licensing barrier. Or unpaid fees trigger warrant. Average of 3.4 jobs in 4 years. Or technical violation sends them back to prison, erasing all progress.",evidence:"<strong>Only 40% of formerly incarcerated people are employed at any point</strong> in the 16 quarters post-release. 27K+ occupational licensing restrictions exist. <strong>23% of state prison admissions are for technical violations</strong> — not new crimes.",navs:["Employer liaison","Legal aid (licensing)","Financial coach","Peer support network"]}
+];
+var tl=document.getElementById('timeline');
+var allOpen=false;
+phases.forEach(function(p,i){
+var div=document.createElement('div');
+div.className='phase';div.style.background=p.bg;div.id='phase-'+i;
+var body='<div class="phase-desc">'+p.desc+'</div>';
+if(p.isHandoff){
+body+='<div class="handoff"><div class="handoff-title">When the handoff works</div><div class="handoff-desc">'+p.on+'</div></div>';
+body+='<div class="handoff"><div class="handoff-title">When the handoff fails</div><div class="handoff-desc">'+p.off+'</div></div>';
+}else{
+body+='<div class="tracks"><div class="track track-on"><div class="track-label">On track</div>'+p.on+'</div><div class="track track-off"><div class="track-label">Off track</div>'+p.off+'</div></div>';
+}
+body+='<div class="evidence">'+p.evidence+'</div><div class="nav-row">';
+for(var n=0;n<p.navs.length;n++) body+='<span class="nav-pill">'+p.navs[n]+'</span>';
+body+='</div>';
+div.innerHTML='<div class="phase-head" onclick="toggle('+i+')"><div class="phase-num" style="background:'+p.color+'">'+p.num+'</div><div class="phase-title">'+p.title+'</div><div class="phase-time">'+p.time+'</div></div><div class="phase-body">'+body+'</div>';
+tl.appendChild(div);
+});
+function toggle(i){document.getElementById('phase-'+i).classList.toggle('open')}
+function toggleAll(){
+allOpen=!allOpen;
+var p=document.querySelectorAll('.phase');
+for(var i=0;i<p.length;i++){if(allOpen)p[i].classList.add('open');else p[i].classList.remove('open')}
+document.querySelector('.expand-all').textContent=allOpen?'Collapse all stages':'Expand all stages';
+}
+</script>
+</body>
+</html>
